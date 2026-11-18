@@ -1090,7 +1090,7 @@ void s::m_e_II(jint var1, jint var2) {
 void s::m_b_Graphics(Ref<Graphics> var1) {
    J2ME_CALL("s.b(Ljavax/microedition/lcdui/Graphics;)V");
    Ref<s> _self(this);
-   (var1)->setClip(0, 0, (this)->k_i, (this)->l_i);
+   ([&]{ auto _t2 = var1; auto _t3 = 0; auto _t4 = 0; auto _t5 = jsub32(([&]{ auto _t0 = (this)->k_i; auto _t1 = PortConfig::width(); return jadd32(_t0, _t1); }()), 800); auto _t6 = (this)->l_i; return _t2->setClip(_t3, _t4, _t5, _t6); }());
 }
 
 jint s::m_c_i_V() {

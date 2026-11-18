@@ -5,6 +5,7 @@
 
 namespace j2me {
 
+struct PortConfig;
 struct GameMIDletBLOOD;
 struct b;
 struct c;
@@ -28,6 +29,19 @@ struct u;
 struct v;
 struct a;
 struct n;
+
+struct PortConfig : Object {
+   static inline jint BASE{};
+   static inline jint HEIGHT{};
+   static inline jint screenWidth{};
+   PortConfig();
+   static jint width();
+   static void widthChanged();
+   static void clinit();
+   static void portDumpStatics(StateSink& sink);
+   static void portDumpObjects(StateSink& sink);
+   virtual void portDumpFields(StateSink& sink);
+};
 
 struct GameMIDletBLOOD : MIDlet {
    Ref<s> a_{};

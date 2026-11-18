@@ -96,7 +96,7 @@ void n::m_a_v_I(jint var1) {
       this->m_k_I(20);
       this->m_j_I(200);
       this->n::m_g_II(0, 0);
-      n::m_f_II(800, 480);
+      n::m_f_II(PortConfig::width(), 480);
       Ref<MIDlet> var2 = s::a_LMIDlet;
       (k::a_LString = (s::a_LMIDlet)->getAppProperty(jlit(u"Glu-Wap-Type")));
       Ref<MIDlet> var3 = s::a_LMIDlet;
@@ -4806,7 +4806,7 @@ void n::sizeChanged(jint var1, jint var2) {
          (s::i_z = false);
          this->showNotify();
       }
-      n::m_f_II(800, 480);
+      n::m_f_II(PortConfig::width(), 480);
       this->m_e_II(800, 480);
    } else if (((!s::i_z))) {
       (s::i_z = true);
@@ -5155,14 +5155,14 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                }
                var55 = var1;
                var30 = this;
-               if (((800 <= (n::i_Lo)->m_c_i_I(0)))) {
+               if ((([&]{ auto _t90 = n::p_i; auto _t91 = (n::i_Lo)->m_c_i_I(0); return (_t90 <= _t91); }()))) {
                   (n::i_Lo)->m_a_Graphics(var55);
                } else {
                   jint var68 = (n::i_Lo)->m_e_V();
                   {
                      jint var79 = 0;
-                     for (; (var79 < jadd32(jdiv32(800, (n::i_Lo)->m_c_i_I(0)), 1)); (var79++)) {
-                        ([&]{ auto _t90 = n::i_Lo; auto _t91 = jmul32(var79, (n::i_Lo)->m_c_i_I(0)); return _t90->c_v(_t91); }());
+                     for (; (var79 < jadd32(([&]{ auto _t92 = n::p_i; auto _t93 = (n::i_Lo)->m_c_i_I(0); return jdiv32(_t92, _t93); }()), 1)); (var79++)) {
+                        ([&]{ auto _t94 = n::i_Lo; auto _t95 = jmul32(var79, (n::i_Lo)->m_c_i_I(0)); return _t94->c_v(_t95); }());
                         (n::i_Lo)->m_a_Graphics(var55);
                      }
                   }
@@ -5213,7 +5213,7 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                         (var80 = (jint)(jadd32(var80, (var32)->m_a_i_V())));
                      }
                   }
-                  if ((([&]{ auto _t92 = jadd32(n::bw, 5); auto _t93 = (n::h_Lt)->m_a_i_V(); return (_t92 < _t93); }()))) {
+                  if ((([&]{ auto _t96 = jadd32(n::bw, 5); auto _t97 = (n::h_Lt)->m_a_i_V(); return (_t96 < _t97); }()))) {
                      ((f::f_ALj)[1])->m_a_GraphicsIII(var57, n::a_i, jsub32(n::bp, 10), 0);
                   } else {
                      ((f::f_ALj)[4])->m_a_GraphicsIII(var57, n::a_i, jsub32(n::bp, 10), 0);
@@ -5221,14 +5221,14 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                }
                var58 = var1;
                var33 = this;
-               if (((800 <= (n::j_Lo)->m_c_i_I(0)))) {
+               if ((([&]{ auto _t98 = n::p_i; auto _t99 = (n::j_Lo)->m_c_i_I(0); return (_t98 <= _t99); }()))) {
                   (n::j_Lo)->m_a_Graphics(var58);
                } else {
                   jint var71 = (n::j_Lo)->m_e_V();
                   {
                      jint var81 = 0;
-                     for (; (var81 < jadd32(jdiv32(800, (n::j_Lo)->m_c_i_I(0)), 1)); (var81++)) {
-                        ([&]{ auto _t94 = n::j_Lo; auto _t95 = jmul32(var81, (n::j_Lo)->m_c_i_I(0)); return _t94->c_v(_t95); }());
+                     for (; (var81 < jadd32(([&]{ auto _t100 = n::p_i; auto _t101 = (n::j_Lo)->m_c_i_I(0); return jdiv32(_t100, _t101); }()), 1)); (var81++)) {
+                        ([&]{ auto _t102 = n::j_Lo; auto _t103 = jmul32(var81, (n::j_Lo)->m_c_i_I(0)); return _t102->c_v(_t103); }());
                         (n::j_Lo)->m_a_Graphics(var58);
                      }
                   }
@@ -5262,10 +5262,10 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   (var1)->setColor(0);
                   (var1)->fillRect(0, 0, n::p_i, n::r_i);
                   this->m_a_Aj(f::a_ALj);
-                  ([&]{ auto _t100 = var1; auto _t101 = ([&]{ auto _t96 = n::E_i; auto _t97 = this->m_a_i_V(); return jsub32(_t96, _t97); }()); auto _t102 = ([&]{ auto _t98 = n::E_i; auto _t99 = this->m_a_i_V(); return jadd32(_t98, _t99); }()); return n::m_a_GraphicsII(_t100, _t101, _t102); }());
+                  ([&]{ auto _t108 = var1; auto _t109 = ([&]{ auto _t104 = n::E_i; auto _t105 = this->m_a_i_V(); return jsub32(_t104, _t105); }()); auto _t110 = ([&]{ auto _t106 = n::E_i; auto _t107 = this->m_a_i_V(); return jadd32(_t106, _t107); }()); return n::m_a_GraphicsII(_t108, _t109, _t110); }());
                }
                (var1)->setColor(0);
-               ([&]{ auto _t105 = var1; auto _t106 = 0; auto _t107 = jadd32(([&]{ auto _t103 = n::E_i; auto _t104 = this->m_a_i_V(); return jsub32(_t103, _t104); }()), 2); auto _t108 = n::p_i; auto _t109 = jsub32((jshl32((jint)(this->m_a_i_V()), (jint)(1))), 4); return _t105->fillRect(_t106, _t107, _t108, _t109); }());
+               ([&]{ auto _t113 = var1; auto _t114 = 0; auto _t115 = jadd32(([&]{ auto _t111 = n::E_i; auto _t112 = this->m_a_i_V(); return jsub32(_t111, _t112); }()), 2); auto _t116 = n::p_i; auto _t117 = jsub32((jshl32((jint)(this->m_a_i_V()), (jint)(1))), 4); return _t113->fillRect(_t114, _t115, _t116, _t117); }());
                this->n::m_a_GraphicsIII(var1, n::D_i, jadd32(n::E_i, 6), n::F_i);
                this->n::m_d_Graphics(var1);
                break;
@@ -5275,21 +5275,21 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                if ((this->m_c_z_V())) {
                   (var1)->setColor(0);
                   (var1)->fillRect(0, 0, n::p_i, n::r_i);
-                  if (((800 <= (n::i_Lo)->m_c_i_I(0)))) {
+                  if ((([&]{ auto _t118 = n::p_i; auto _t119 = (n::i_Lo)->m_c_i_I(0); return (_t118 <= _t119); }()))) {
                      (n::i_Lo)->m_a_Graphics(var1);
                   } else {
                      jint var34 = (n::i_Lo)->m_e_V();
                      {
                         jint var59 = 0;
-                        for (; (var59 < jadd32(jdiv32(800, (n::i_Lo)->m_c_i_I(0)), 1)); (var59++)) {
-                           ([&]{ auto _t110 = n::i_Lo; auto _t111 = jmul32(var59, (n::i_Lo)->m_c_i_I(0)); return _t110->c_v(_t111); }());
+                        for (; (var59 < jadd32(([&]{ auto _t120 = n::p_i; auto _t121 = (n::i_Lo)->m_c_i_I(0); return jdiv32(_t120, _t121); }()), 1)); (var59++)) {
+                           ([&]{ auto _t122 = n::i_Lo; auto _t123 = jmul32(var59, (n::i_Lo)->m_c_i_I(0)); return _t122->c_v(_t123); }());
                            (n::i_Lo)->m_a_Graphics(var1);
                         }
                      }
                      (n::i_Lo)->c_v(var34);
                   }
                   this->m_a_Aj(f::a_ALj);
-                  ([&]{ auto _t112 = var1; auto _t113 = this->m_a_LString_I(n::af); auto _t114 = n::a_i; auto _t115 = 10; auto _t116 = 17; return this->m_a_GraphicsStringIII(_t112, _t113, _t114, _t115, _t116); }());
+                  ([&]{ auto _t124 = var1; auto _t125 = this->m_a_LString_I(n::af); auto _t126 = n::a_i; auto _t127 = 10; auto _t128 = 17; return this->m_a_GraphicsStringIII(_t124, _t125, _t126, _t127, _t128); }());
                   this->m_a_Aj(f::c_ALj);
                   (n::a_Lt)->m_a_GraphicsIIII(var1, 10, 40, n::ai, 20);
                   this->n::m_d_Graphics(var1);
@@ -5319,14 +5319,14 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                if ((this->m_c_z_V())) {
                   (var1)->setColor(0);
                   (var1)->fillRect(0, 0, n::p_i, n::r_i);
-                  if (((800 <= (n::i_Lo)->m_c_i_I(0)))) {
+                  if ((([&]{ auto _t129 = n::p_i; auto _t130 = (n::i_Lo)->m_c_i_I(0); return (_t129 <= _t130); }()))) {
                      (n::i_Lo)->m_a_Graphics(var1);
                   } else {
                      jint var36 = (n::i_Lo)->m_e_V();
                      {
                         jint var61 = 0;
-                        for (; (var61 < jadd32(jdiv32(800, (n::i_Lo)->m_c_i_I(0)), 1)); (var61++)) {
-                           ([&]{ auto _t117 = n::i_Lo; auto _t118 = jmul32(var61, (n::i_Lo)->m_c_i_I(0)); return _t117->c_v(_t118); }());
+                        for (; (var61 < jadd32(([&]{ auto _t131 = n::p_i; auto _t132 = (n::i_Lo)->m_c_i_I(0); return jdiv32(_t131, _t132); }()), 1)); (var61++)) {
+                           ([&]{ auto _t133 = n::i_Lo; auto _t134 = jmul32(var61, (n::i_Lo)->m_c_i_I(0)); return _t133->c_v(_t134); }());
                            (n::i_Lo)->m_a_Graphics(var1);
                         }
                      }
@@ -5334,7 +5334,7 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   }
                   this->m_a_Aj(f::a_ALj);
                   if (((n::aj >= 0))) {
-                     ([&]{ auto _t119 = var1; auto _t120 = this->m_a_LString_I(n::aj); auto _t121 = n::a_i; auto _t122 = 10; auto _t123 = 17; return this->m_a_GraphicsStringIII(_t119, _t120, _t121, _t122, _t123); }());
+                     ([&]{ auto _t135 = var1; auto _t136 = this->m_a_LString_I(n::aj); auto _t137 = n::a_i; auto _t138 = 10; auto _t139 = 17; return this->m_a_GraphicsStringIII(_t135, _t136, _t137, _t138, _t139); }());
                   }
                   jint var37 = jshr32((jint)(jsub32(n::r_i, n::al)), (jint)(1));
                   (n::b_Lt)->m_a_GraphicsIIII(var1, 10, var37, n::ai, 17);
@@ -5358,14 +5358,14 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
             case 14:
                (var1)->setColor(0);
                (var1)->fillRect(0, 0, n::p_i, n::r_i);
-               if (((800 <= (n::i_Lo)->m_c_i_I(0)))) {
+               if ((([&]{ auto _t140 = n::p_i; auto _t141 = (n::i_Lo)->m_c_i_I(0); return (_t140 <= _t141); }()))) {
                   (n::i_Lo)->m_a_Graphics(var1);
                } else {
                   jint var38 = (n::i_Lo)->m_e_V();
                   {
                      jint var62 = 0;
-                     for (; (var62 < jadd32(jdiv32(800, (n::i_Lo)->m_c_i_I(0)), 1)); (var62++)) {
-                        ([&]{ auto _t124 = n::i_Lo; auto _t125 = jmul32(var62, (n::i_Lo)->m_c_i_I(0)); return _t124->c_v(_t125); }());
+                     for (; (var62 < jadd32(([&]{ auto _t142 = n::p_i; auto _t143 = (n::i_Lo)->m_c_i_I(0); return jdiv32(_t142, _t143); }()), 1)); (var62++)) {
+                        ([&]{ auto _t144 = n::i_Lo; auto _t145 = jmul32(var62, (n::i_Lo)->m_c_i_I(0)); return _t144->c_v(_t145); }());
                         (n::i_Lo)->m_a_Graphics(var1);
                      }
                   }
@@ -5375,9 +5375,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                this->n::m_c_Graphics(var1);
                this->m_a_Aj(f::c_ALj);
                var39 = n::B_i;
-               ([&]{ auto _t126 = var1; auto _t127 = this->m_a_LString_I(72); auto _t128 = n::a_i; auto _t129 = var39; auto _t130 = 65; return this->m_a_GraphicsStringIII(_t126, _t127, _t128, _t129, _t130); }());
+               ([&]{ auto _t146 = var1; auto _t147 = this->m_a_LString_I(72); auto _t148 = n::a_i; auto _t149 = var39; auto _t150 = 65; return this->m_a_GraphicsStringIII(_t146, _t147, _t148, _t149, _t150); }());
                var40 = jadd32(var39, this->m_a_i_V());
-               ([&]{ auto _t131 = var1; auto _t132 = this->m_a_LString_I(73); auto _t133 = n::a_i; auto _t134 = var40; auto _t135 = 65; return this->m_a_GraphicsStringIII(_t131, _t132, _t133, _t134, _t135); }());
+               ([&]{ auto _t151 = var1; auto _t152 = this->m_a_LString_I(73); auto _t153 = n::a_i; auto _t154 = var40; auto _t155 = 65; return this->m_a_GraphicsStringIII(_t151, _t152, _t153, _t154, _t155); }());
                (n::d_Lt)->m_a_GraphicsIIII(var1, 10, n::C_i, n::r_i, 17);
                break;
             case 16:
@@ -5388,10 +5388,10 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   (n::b_Lo)->m_a_Graphics(var1);
                   this->m_a_Aj(f::c_ALj);
                   if (((k::e_ != nullptr))) {
-                     ([&]{ auto _t138 = var1; auto _t139 = this->m_a_LString_I(88); auto _t140 = n::a_i; auto _t141 = ([&]{ auto _t136 = jsub32(n::r_i, 46); auto _t137 = this->m_a_i_V(); return jadd32(_t136, _t137); }()); auto _t142 = 65; return this->m_a_GraphicsStringIII(_t138, _t139, _t140, _t141, _t142); }());
+                     ([&]{ auto _t158 = var1; auto _t159 = this->m_a_LString_I(88); auto _t160 = n::a_i; auto _t161 = ([&]{ auto _t156 = jsub32(n::r_i, 46); auto _t157 = this->m_a_i_V(); return jadd32(_t156, _t157); }()); auto _t162 = 65; return this->m_a_GraphicsStringIII(_t158, _t159, _t160, _t161, _t162); }());
                   }
                   if (((k::f_ != nullptr))) {
-                     ([&]{ auto _t143 = var1; auto _t144 = this->m_a_LString_I(229); auto _t145 = n::a_i; auto _t146 = jsub32(n::r_i, 46); auto _t147 = 65; return this->m_a_GraphicsStringIII(_t143, _t144, _t145, _t146, _t147); }());
+                     ([&]{ auto _t163 = var1; auto _t164 = this->m_a_LString_I(229); auto _t165 = n::a_i; auto _t166 = jsub32(n::r_i, 46); auto _t167 = 65; return this->m_a_GraphicsStringIII(_t163, _t164, _t165, _t166, _t167); }());
                   }
                }
                this->n::m_d_Graphics(var1);
@@ -5433,8 +5433,8 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   } else {
                      (var1)->drawImage(n::c_LImage, jshr32((jint)(n::p_i), (jint)(1)), jshr32((jint)(n::r_i), (jint)(1)), 3);
                   }
-               } catch (JavaThrow& _ex148) {
-                  Ref<Exception> var95 = jcaught<Exception>(_ex148);
+               } catch (JavaThrow& _ex168) {
+                  Ref<Exception> var95 = jcaught<Exception>(_ex168);
                }
          }
       }

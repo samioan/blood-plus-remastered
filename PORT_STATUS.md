@@ -18,7 +18,11 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
 4. [~] Glue: `engine_glue.cpp` TODOs done (one thread, 50 fps, MIDI, state 6 gameplay, controls from
        the game's help text); all gates pass (oracle 19,109 ticks, replay at 800 and 854). Waiting
        for a playtest in `BloodPlus.exe`.
-5. [ ] Desktop: widescreen patches, controls (`game_input.h`), options menu; oracle still identical.
+5. [~] Desktop: widescreen done (kind B: n.p_i set to the chosen width via PortConfig, the post-world
+       clip in s.b widened, parallax tiling uses p_i; live width changes re-run n.f); checked by
+       eye at 854 and 1120 (menus, story, gameplay HUD) and by the gates (oracle identical at 800,
+       replay at 800 and 854). Controls done. Open: smooth-motion labels (the game already runs at
+       50 fps), an in-game PC options menu (PortMenu).
 6. [ ] Release: launcher art, README, `build_dist.bat` passes, CI green.
 
 ## TODO left by `j2pk new`

@@ -35,7 +35,11 @@ namespace gameapi {
 using namespace j2me;
 
 void configure(const Options& options) {
-    // TODO (widescreen): pass options.screenWidth to the port patches (tools/port_java/PortConfig).
+    // The layout width (tools/port_java/PortConfig): read when the game starts; a change while it
+    // runs (the window resized in auto mode) re-runs the game's own layout (n.f).
+    const bool widthChanged = g_started && PortConfig::screenWidth != options.screenWidth;
+    PortConfig::screenWidth = options.screenWidth;
+    if (widthChanged) PortConfig::widthChanged();
     sched::setInterpolation(options.interpolation);
     const bool menu = g_started ? g_options.optionsMenu : options.optionsMenu;
     g_options = options;
@@ -57,6 +61,7 @@ void start(std::int64_t randomSeed, bool) {
     sched::install(config);
     sched::setInterpolation(g_options.interpolation);
     portClinitAll();
+    PortConfig::screenWidth = g_options.screenWidth; // after the class initializers reset it
     sched::ensureScreen(g_options.screenWidth, kBaseHeight);
     (void)randomSeed; // the game seeds java.util.Random from the (deterministic) game clock
     g_midlet = jnew<PortMidlet>();
