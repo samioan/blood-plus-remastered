@@ -157,7 +157,8 @@ public abstract class s extends Canvas implements Runnable {
    private volatile int o_i = -1;
    // $VF: renamed from: p boolean
    private volatile boolean p_z;
-   private volatile boolean q;
+   // $VF: renamed from: q boolean
+   private volatile boolean q_z;
    // $VF: renamed from: d long
    private volatile long d_j;
    // $VF: renamed from: p int
@@ -1099,7 +1100,7 @@ public abstract class s extends Canvas implements Runnable {
          var1.fillRect(0, 0, 800, 480);
          var1.drawImage(a_LImage, 0, 0, 20);
       } else if (var1 == null) {
-         this.q = true;
+         this.q_z = true;
       } else {
          if (800 != this.k_i || 480 != this.l_i) {
             if (this.p_z) {
@@ -1143,7 +1144,7 @@ public abstract class s extends Canvas implements Runnable {
    }
 
    public final void e(int var1, int var2) {
-      this.q = true;
+      this.q_z = true;
       if (var1 <= 0) {
          var1 = 800;
       }
@@ -1187,7 +1188,7 @@ public abstract class s extends Canvas implements Runnable {
    }
 
    public final void n() {
-      this.q = true;
+      this.q_z = true;
    }
 
    // $VF: renamed from: a (int) void
@@ -1209,7 +1210,7 @@ public abstract class s extends Canvas implements Runnable {
       }
 
       if (var1 == 0 || var1 == 1 || var1 == 2) {
-         this.q = true;
+         this.q_z = true;
          this.m_z = true;
          this.a_v();
       }
@@ -1360,8 +1361,8 @@ public abstract class s extends Canvas implements Runnable {
             }
 
             if (this.isShown()) {
-               this.p_z = this.q;
-               this.q = false;
+               this.p_z = this.q_z;
+               this.q_z = false;
                if (a_j != 0L && System.currentTimeMillis() - a_j > 4000L) {
                   this.setFullScreenMode(false);
                   this.setFullScreenMode(true);
