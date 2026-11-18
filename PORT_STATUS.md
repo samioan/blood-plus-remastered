@@ -10,8 +10,11 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
 
 1. [x] Reference: `j2pk reference` compiles with 0 errors; `j2pk narrowing` 0 new findings (kit 180ec6a: split_locals + `narrowing --fix`, no hand fixes).
 2. [ ] Names: the main classes renamed in `bp/docs/names.map` (canvas, MIDlet, sprites, sound).
-3. [ ] Oracle: `port.json` oracle block complete (state field, threads model), `tools/scenarios.py`
-       reaches gameplay; `j2pk oracle` identical on the vanilla build.
+3. [x] Oracle: `port.json` oracle block complete (state field, threads model), `tools/scenarios.py`
+       reaches gameplay; `j2pk oracle` identical on the vanilla build. 6 seeds x 4000 ticks, 19,109
+       ticks identical; state 6 (gameplay) for 2,663 ticks on four seeds. State `n.k` (6 gameplay,
+       7 paused, 13 story screen); the thread starts in showNotify (`show_notify`); Glu-Wap-Type 0
+       added to the manifest table (Glu's JAD gave it).
 4. [ ] Glue: `engine_glue.cpp` TODOs done; the game plays in `bloodplus.exe`.
 5. [ ] Desktop: widescreen patches, controls (`game_input.h`), options menu; oracle still identical.
 6. [ ] Release: launcher art, README, `build_dist.bat` passes, CI green.

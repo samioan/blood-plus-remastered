@@ -25,6 +25,13 @@ constexpr const char* kSaveRecord = "save";                       // TODO: the r
 constexpr const char* kMidletVersion = "1.0.0";
 constexpr const char* kMidletName = "Blood+";
 constexpr const char* kPlatform = "";                  // TODO: microedition.platform, if the game reads it
+// The JAR's manifest (+ Glu-Wap-Type 0, which Glu's JAD gave: no WAP, demo or upsell): what MIDlet.getAppProperty returns, null for other keys (tools/scenarios.py
+// gives the oracle the same table).
+inline const char* appProperty(const std::string& key) {
+    static const char* const kManifest[][2] = {{"Manifest-Version", "1.0"}, {"MIDlet-1", "Blood+, /i.png, GameMIDletBLOOD"}, {"Created-By", "1.3.1 (Sun Microsystems Inc.)"}, {"MIDlet-Name", "Blood+"}, {"MIDlet-Version", "1.0.0"}, {"MIDlet-Vendor", "Glu Mobile"}, {"MIDlet-Icon", "/i.png"}, {"MicroEdition-Configuration", "CLDC-1.0"}, {"MicroEdition-Profile", "MIDP-2.0"}, {"MIDlet-Delete-Confirm", "More free games on dedomil.net"}, {"MIDlet-Description", "Visit dedomil.net for more games!"}, {"MIDlet-Info-URL", "http://dedomil.net"}, {"Glu-Wap-Type", "0"}};
+    for (const auto& kv : kManifest) if (key == kv[0]) return kv[1];
+    return nullptr;
+}
 
 // Display. TODO: kNativeFps = 1000 / the game's frame time (its run() loop's sleep or yield target).
 constexpr int kNativeFps = 15;
