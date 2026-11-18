@@ -15,7 +15,9 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        ticks identical; state 6 (gameplay) for 2,663 ticks on four seeds. State `n.k` (6 gameplay,
        7 paused, 13 story screen); the thread starts in showNotify (`show_notify`); Glu-Wap-Type 0
        added to the manifest table (Glu's JAD gave it).
-4. [ ] Glue: `engine_glue.cpp` TODOs done; the game plays in `bloodplus.exe`.
+4. [~] Glue: `engine_glue.cpp` TODOs done (one thread, 50 fps, MIDI, state 6 gameplay, controls from
+       the game's help text); all gates pass (oracle 19,109 ticks, replay at 800 and 854). Waiting
+       for a playtest in `BloodPlus.exe`.
 5. [ ] Desktop: widescreen patches, controls (`game_input.h`), options menu; oracle still identical.
 6. [ ] Release: launcher art, README, `build_dist.bat` passes, CI green.
 

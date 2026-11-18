@@ -5,7 +5,10 @@
 //
 // The game runs on its own thread (the canvas's run()), scheduled as a fiber on the game clock;
 // other threads it starts get one slice per tick (Threads::Services, port.json oracle.threads).
-// TODO: describe the game's loop here once known (what a tick is, which threads exist).
+// Blood+: one thread, the canvas's run() (s.run), started from showNotify. Each pass handles
+// input, runs the game (n.m) and repaints; it sleeps to 20 ms per frame (s.i = 20) and steps the
+// world by the measured time (s.c, at most 200 ms), so a tick is one frame. Sound is MIDI (RP55).
+// State n.k: 4 splash, 21 language, 3/8/1/12/5 menus, 13 story screen, 6 gameplay, 7 paused.
 #include "engine_api.h"
 #include "engine_sched.h"
 #include "game_gen.h"
@@ -42,7 +45,9 @@ void configure(const Options& options) {
 void start(std::int64_t randomSeed, bool) {
     if (g_started) return;
     g_started = true;
-    fontConfigure(12, 14, 16, "Tahoma"); // TODO: the handset's small/medium/large font pixel sizes
+    // The game draws its text with its own bitmap fonts (s.a_ALj); the system font (Font.getFont(0, 0, 0))
+    // only sizes a fallback. Sizes for the X1's 800x480 screen.
+    fontConfigure(16, 20, 24, "Tahoma");
     sched::Config config;
     config.threads = sched::Threads::Services;
     config.canvas = [] { return static_cast<Canvas*>(canvas()); };
@@ -94,10 +99,9 @@ void shutdown() {
 
 double tickSeconds() { return sched::tickSeconds(); }
 
-// TODO: the canvas's state field (port.json oracle.state) and the state(s) that are gameplay.
 int gameState() { return g_started ? portState() : -1; } // port.json oracle.state (gen/game_port.h)
 int levelIndex() { return -1; }
-bool inGameplay() { return false; }
+bool inGameplay() { return g_started && portState() == 6; } // 6: playing (7 is the pause menu)
 int inputContext() { return inGameplay() ? 1 : 0; }
 
 std::uint64_t stateHash() {
