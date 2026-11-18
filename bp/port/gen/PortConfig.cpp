@@ -66,6 +66,7 @@ void PortConfig::portDumpStatics(StateSink& sink) {
    sink.put("BASE", PortConfig::BASE);
    sink.put("HEIGHT", PortConfig::HEIGHT);
    sink.put("screenWidth", PortConfig::screenWidth);
+   sink.put("desktop", PortConfig::desktop);
    sink.put("smooth", PortConfig::smooth);
    sink.put("tiles", PortConfig::tiles);
 }

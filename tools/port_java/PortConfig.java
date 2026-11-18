@@ -15,6 +15,8 @@ final class PortConfig {
    static final int HEIGHT = 480;
 
    static int screenWidth = BASE;
+   /** The host installed the desktop menus (the PC options entry); never in the oracle's runs. */
+   static boolean desktop;
 
    /** The screen width the game lays out for. */
    static int width() {

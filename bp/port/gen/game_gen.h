@@ -6,6 +6,7 @@
 namespace j2me {
 
 struct PortConfig;
+struct PortMenu;
 struct GameMIDletBLOOD;
 struct b;
 struct c;
@@ -34,6 +35,7 @@ struct PortConfig : Object {
    static inline jint BASE{};
    static inline jint HEIGHT{};
    static inline jint screenWidth{};
+   static inline jboolean desktop{};
    static inline jboolean smooth{};
    static inline jint tiles{};
    PortConfig();
@@ -44,6 +46,32 @@ struct PortConfig : Object {
    static void actor(Ref<o> actor);
    static void screen();
    static void widthChanged();
+   static void clinit();
+   static void portDumpStatics(StateSink& sink);
+   static void portDumpObjects(StateSink& sink);
+   virtual void portDumpFields(StateSink& sink);
+};
+
+struct PortMenu : Object {
+   static inline jint STATE{};
+   static inline jint ITEM{};
+   static inline Ref<String> ENTRY{};
+   static inline Arr<Ref<String>> PAGES{};
+   static inline jint VISIBLE{};
+   static inline jint returnState{};
+   static inline Ref<n> canvas{};
+   static inline jint page{};
+   static inline jint row{};
+   static inline jint topRow{};
+   static inline jint scroll{};
+   PortMenu();
+   static jint item(jint v_);
+   static Ref<String> label(jint i_, Ref<String> original);
+   static void open();
+   static void close();
+   static jint count();
+   static void update();
+   static void paint(Ref<n> canvas, Ref<Graphics> g_);
    static void clinit();
    static void portDumpStatics(StateSink& sink);
    static void portDumpObjects(StateSink& sink);
@@ -1148,6 +1176,10 @@ struct n : s {
    static void m_b_II(jint var0, jint var1);
    static void m_i_II(jint var0, jint var1);
    virtual void m_d_Graphics(Ref<Graphics> var1);
+   static jint m_portState_V();
+   static void m_portState_I(jint var0);
+   static jint portKeys();
+   static void portSoftkeys(Ref<n> var0, Ref<Graphics> var1);
    static void m_b_AB(Arr<jbyte> var0);
    static jint m_a_ZIZ(jboolean var0, jint var1, jboolean var2);
    virtual void N();

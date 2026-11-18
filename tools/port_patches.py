@@ -37,6 +37,26 @@ PORT_PATCHES: list[tuple[str, str, str, int]] = [
     *[("n.java", f"{arr}[{i}].a({g});", f"PortConfig.actor({arr}[{i}]);\n                     {arr}[{i}].a({g});\n                     PortConfig.world();", 1)
       for arr, i, g in (("h_ALa", "var41", "var14"), ("i_ALa", "var42", "var15"), ("c_ALa", "var43", "var16"),
                         ("b_ALa", "var44", "var17"), ("f_ALa", "var45", "var18"), ("e_ALa", "var46", "var19"))],
+    # PC options (tools/port_java/PortMenu.java): menu item 9, which the game always hides, becomes the
+    # entry when the host installs the desktop menus; state 60 is the screen.
+    ("n.java", "      p_Ai[9] = p_Ai[9] & -2049;\n", "      p_Ai[9] = PortMenu.item(p_Ai[9]);\n", 1),
+    ("n.java", "a_LStringBuffer.append(this.a_LString(var8));", "a_LStringBuffer.append(PortMenu.label(var5, this.a_LString(var8)));", 1),
+    ("n.java", "         if (var3 == 4096) {\n            switch (bL) {\n",
+     "         if (var3 == 4096) {\n            if (bL == PortMenu.ITEM && PortConfig.desktop) {\n               PortMenu.open();\n               return;\n            }\n\n"
+     "            switch (bL) {\n", 1),
+    ("n.java", "         if (R_z) {\n            this.g(20, 0);\n",
+     "         if (k_i == PortMenu.STATE) {\n            PortMenu.update();\n            return;\n         }\n\n         if (R_z) {\n            this.g(20, 0);\n", 1),
+    ("n.java", "            case 6:\n               var1.setClip(0, 23, p_i, t_i - 1);\n",
+     "            case PortMenu.STATE:\n               PortMenu.paint(this, var1);\n               break;\n"
+     "            case 6:\n               var1.setClip(0, 23, p_i, t_i - 1);\n", 1),
+    ("n.java", "   private static void b(byte[] var0) {\n",
+     "   static int portState() {\n      return k_i;\n   }\n\n"
+     "   static void portState(int var0) {\n      k_i = var0;\n   }\n\n"
+     "   /** The frame's menu input: 1 up, 2 down, 4 left, 8 right, 16 fire, 32 select softkey, 64 back. */\n"
+     "   static int portKeys() {\n      return (k_z ? 1 : 0) | (l_z ? 2 : 0) | (m_z ? 4 : 0) | (n_z ? 8 : 0) | (o_z ? 16 : 0) | (q_z ? 32 : 0)\n"
+     "         | (r_z || s_z ? 64 : 0);\n   }\n\n"
+     "   static void portSoftkeys(n var0, Graphics var1) {\n      var0.d(var1);\n   }\n\n"
+     "   private static void b(byte[] var0) {\n", 1),
     # Parallax backdrops: drawn once when the layer is as wide as the screen, else tiled across it.
     ("n.java", "if (800 <= i_Lo.c_i(0)) {", "if (p_i <= i_Lo.c_i(0)) {", 4),
     ("n.java", "< 800 / i_Lo.c_i(0) + 1;", "< p_i / i_Lo.c_i(0) + 1;", 4),

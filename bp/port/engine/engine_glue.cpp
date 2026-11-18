@@ -64,6 +64,7 @@ void start(std::int64_t randomSeed, bool) {
     portClinitAll();
     PortConfig::screenWidth = g_options.screenWidth; // after the class initializers reset it
     PortConfig::smooth = g_options.interpolation;
+    PortConfig::desktop = g_options.optionsMenu; // the PC options entry (never in the oracle's runs)
     sched::ensureScreen(g_options.screenWidth, kBaseHeight);
     (void)randomSeed; // the game seeds java.util.Random from the (deterministic) game clock
     g_midlet = jnew<PortMidlet>();

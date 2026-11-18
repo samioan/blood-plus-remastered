@@ -30,6 +30,8 @@ inline void portClinitAll() {
     t::clinit();
     u::clinit();
     v::clinit();
+    PortConfig::clinit();
+    PortMenu::clinit();
 }
 
 // Runs a started Runnable of the game's (engine_sched's Config::run).

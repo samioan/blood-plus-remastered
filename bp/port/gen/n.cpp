@@ -1308,6 +1308,10 @@ void n::m_b_v_V() {
       (n::y_z = (var1 && (((var4)->m_b_B(((jbyte)(5))) || (var4)->m_b_B(((jbyte)(22)))))));
       (n::z_z = (var1 && (((var4)->m_b_B(((jbyte)(8))) || (var4)->m_b_B(((jbyte)(21)))))));
       (n::A_z = (((var1 || ((!var1) && (((n::bn == 2) || (n::bn == 3)))))) && (((((var4)->m_b_B(((jbyte)(8))) || (var4)->m_b_B(((jbyte)(21)))) || (var4)->m_b_B(((jbyte)(6)))) || (var4)->m_b_B(((jbyte)(24)))))));
+      if (((n::k_i == 60))) {
+         PortMenu::update();
+         return;
+      }
       if ((n::R_z)) {
          this->n::m_g_II(20, 0);
          (n::R_z = false);
@@ -4952,6 +4956,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                this->n::m_a_GraphicsIII(var1, n::D_i, jadd32(n::E_i, 6), n::F_i);
                this->n::m_d_Graphics(var1);
                break;
+            case 60:
+               PortMenu::paint(this, var1);
+               break;
             case 6:
                (var1)->setClip(0, 23, n::p_i, jsub32(n::t_i, 1));
                (var1)->translate(((n::bF > 0) ? n::bH : 0), ((n::bF > 0) ? n::bG : 0));
@@ -5567,6 +5574,26 @@ void n::m_d_Graphics(Ref<Graphics> var1) {
    }
 }
 
+jint n::m_portState_V() {
+   J2ME_CALL("n.portState()I");
+   return n::k_i;
+}
+
+void n::m_portState_I(jint var0) {
+   J2ME_CALL("n.portState(I)V");
+   (n::k_i = var0);
+}
+
+jint n::portKeys() {
+   J2ME_CALL("n.portKeys()I");
+   return ((((((((n::k_z ? 1 : 0)) | ((n::l_z ? 2 : 0))) | ((n::m_z ? 4 : 0))) | ((n::n_z ? 8 : 0))) | ((n::o_z ? 16 : 0))) | ((n::q_z ? 32 : 0))) | (((n::r_z || n::s_z) ? 64 : 0)));
+}
+
+void n::portSoftkeys(Ref<n> var0, Ref<Graphics> var1) {
+   J2ME_CALL("n.portSoftkeys(Ln;Ljavax/microedition/lcdui/Graphics;)V");
+   (var0)->n::m_d_Graphics(var1);
+}
+
 void n::m_b_AB(Arr<jbyte> var0) {
    J2ME_CALL("n.b([B)V");
    jint var1{};
@@ -5582,7 +5609,7 @@ void n::m_b_AB(Arr<jbyte> var0) {
    (n::q_Ai = jnewarray<Arr<jint>>(10));
    (n::bL = -1);
    (n::bM = 0);
-   ((n::p_Ai)[9] = ((n::p_Ai)[9] & -2049));
+   ([&]{ auto _t0 = n::p_Ai; auto _t1 = 9; auto _t2 = (jint)(PortMenu::item((n::p_Ai)[9])); return _t0[_t1] = _t2; }());
    if ((k::a_z)) {
       ((n::p_Ai)[0] = ((n::p_Ai)[0] | 2048));
       ((n::p_Ai)[3] = ((n::p_Ai)[3] & -2049));
@@ -5634,6 +5661,10 @@ void n::N() {
       }
    } else {
       if (((var3 == 4096))) {
+         if ((((n::bL == 9) && PortConfig::desktop))) {
+            PortMenu::open();
+            return;
+         }
          {
             jint var5{};
             switch ((n::bL)) {
@@ -5851,7 +5882,7 @@ void n::m_a_GraphicsIII(Ref<Graphics> var1, jint var2, jint var3, jint var4) {
    }
    jint var7{};
    jint var8 = (((var7 = (n::p_Ai)[var5])) & 255);
-   ([&]{ auto _t0 = n::a_LStringBuffer; auto _t1 = this->m_a_LString_I(var8); return _t0->append(_t1); }());
+   ([&]{ auto _t0 = n::a_LStringBuffer; auto _t1 = PortMenu::label(var5, this->m_a_LString_I(var8)); return _t0->append(_t1); }());
    {
       switch ((var8)) {
          case 27:
