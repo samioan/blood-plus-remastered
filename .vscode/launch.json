@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Blood+",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/bp/port/build/Debug/bloodplus.exe",
+      "args": ["--width", "854"],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build Debug"
+    }
+  ]
+}

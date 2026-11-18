@@ -1,0 +1,6 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}/bp/port",
+  "cmake.configureOnOpen": false,
+  "files.exclude": {"**/__pycache__": true},
+  "search.exclude": {"bp/extracted": true, "bp/port/build": true}
+}

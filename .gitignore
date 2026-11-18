@@ -1,0 +1,22 @@
+# The original game, its extracted data and analysis artifacts: never in git
+*.jar
+*.jad
+roms/
+bp/extracted/
+bp/analysis/
+*.png
+*.bmp
+*.ppm
+*.log
+__pycache__/
+*.pyc
+.venv/
+bp/port/build*/
+bp/port/dist/
+CMakeUserPresets.json
+.vs/
+*.sav
+*.sav.tmp
+
+# Claude Code personal settings
+.claude/settings.local.json

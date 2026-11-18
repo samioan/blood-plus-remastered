@@ -1,0 +1,23 @@
+{
+  "$comment": "The port's configuration (kit/j2pk/config.py). Class names are the JAR's; names.map renames apply.",
+  "id": "bp",
+  "title": "Blood+",
+  "build": "Blood+ 1.0.0, 800x480",
+  "jar": "glu_bloodplus_sonye_x1_de_en_es_fr_it_pt_v1_0_0_full.jar",
+  "sha256": "9a625bba321b982d2bf1ca76466d3ef114f737e44ef942a540755bc0dd7ef941",
+  "package": "",
+  "split_locals": true,
+  "typecode_class_prefix": "L",
+  "exe": "bloodplus",
+  "launcher": "BloodPlus",
+  "emit": ["GameMIDletBLOOD", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v"],
+  "base_width": 800,
+  "wide_width": 854,
+  "oracle": {
+    "classes": ["GameMIDletBLOOD", "a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v"],
+    "midlet": "GameMIDletBLOOD",
+    "canvas": "n",
+    "state": [],
+    "threads": "services"
+  }
+}
