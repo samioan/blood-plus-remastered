@@ -40,6 +40,7 @@ void configure(const Options& options) {
     const bool widthChanged = g_started && PortConfig::screenWidth != options.screenWidth;
     PortConfig::screenWidth = options.screenWidth;
     if (widthChanged) PortConfig::widthChanged();
+    PortConfig::smooth = options.interpolation; // label draws for the in-between frames
     sched::setInterpolation(options.interpolation);
     const bool menu = g_started ? g_options.optionsMenu : options.optionsMenu;
     g_options = options;
@@ -62,6 +63,7 @@ void start(std::int64_t randomSeed, bool) {
     sched::setInterpolation(g_options.interpolation);
     portClinitAll();
     PortConfig::screenWidth = g_options.screenWidth; // after the class initializers reset it
+    PortConfig::smooth = g_options.interpolation;
     sched::ensureScreen(g_options.screenWidth, kBaseHeight);
     (void)randomSeed; // the game seeds java.util.Random from the (deterministic) game clock
     g_midlet = jnew<PortMidlet>();

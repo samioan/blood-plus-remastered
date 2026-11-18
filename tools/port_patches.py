@@ -20,6 +20,23 @@ PORT_PATCHES: list[tuple[str, str, str, int]] = [
     # the canvas keeps reporting 800); widen it by the extra screen width.
     ("s.java", "      var1.setClip(0, 0, this.k_i, this.l_i);\n",
      "      var1.setClip(0, 0, this.k_i + PortConfig.width() - PortConfig.BASE, this.l_i);\n", 1),
+    # Smooth motion (PortConfig: labels for the host's in-between frames; no state changes).
+    ("n.java", "   public final void a(Graphics var1) {\n      var1.setClip(0, 0, p_i, r_i);\n",
+     "   public final void a(Graphics var1) {\n      PortConfig.beginFrame();\n      var1.setClip(0, 0, p_i, r_i);\n", 1),
+    ("v.java", "   public final void a(Graphics var1) {\n      if (this.a_z) {\n",
+     "   public final void a(Graphics var1) {\n      PortConfig.tiles(this.a_LImage, this.a_i, this.b_i, this.c_i, this.d_i, this.a_z);\n"
+     "      if (this.a_z) {\n", 1),
+    ("n.java", "var1.translate(-e.a_i, -e.b_i);", "var1.translate(-e.a_i, -e.b_i);\n               PortConfig.world();", 1),
+    ("n.java", "var1.translate(e.a_i, e.b_i - 22);", "var1.translate(e.a_i, e.b_i - 22);\n               PortConfig.screen();", 1),
+    ("n.java", "var1.translate(-e.a_i, 22 - e.b_i);", "var1.translate(-e.a_i, 22 - e.b_i);\n               PortConfig.world();", 1),
+    ("n.java", "var1.translate(e.a_i, e.b_i);", "var1.translate(e.a_i, e.b_i);\n               PortConfig.screen();", 1),
+    ("n.java", "this.a(var1, b_La);", "PortConfig.actor(b_La);\n                  this.a(var1, b_La);\n                  PortConfig.world();", 2),
+    ("n.java", "var22.a(var49, var65);", "PortConfig.actor(var65);\n                     var22.a(var49, var65);\n                     PortConfig.world();", 1),
+    ("n.java", "var75.a(var48);", "PortConfig.actor(var75);\n                     var75.a(var48);\n                     PortConfig.world();", 1),
+    ("n.java", "var63.a(var20);", "PortConfig.actor(var63);\n                     var63.a(var20);\n                     PortConfig.world();", 1),
+    *[("n.java", f"{arr}[{i}].a({g});", f"PortConfig.actor({arr}[{i}]);\n                     {arr}[{i}].a({g});\n                     PortConfig.world();", 1)
+      for arr, i, g in (("h_ALa", "var41", "var14"), ("i_ALa", "var42", "var15"), ("c_ALa", "var43", "var16"),
+                        ("b_ALa", "var44", "var17"), ("f_ALa", "var45", "var18"), ("e_ALa", "var46", "var19"))],
     # Parallax backdrops: drawn once when the layer is as wide as the screen, else tiled across it.
     ("n.java", "if (800 <= i_Lo.c_i(0)) {", "if (p_i <= i_Lo.c_i(0)) {", 4),
     ("n.java", "< 800 / i_Lo.c_i(0) + 1;", "< p_i / i_Lo.c_i(0) + 1;", 4),

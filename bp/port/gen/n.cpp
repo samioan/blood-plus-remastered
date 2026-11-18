@@ -4822,6 +4822,7 @@ void n::sizeChanged(jint var1, jint var2) {
 void n::m_a_Graphics(Ref<Graphics> var1) {
    J2ME_CALL("n.a(Ljavax/microedition/lcdui/Graphics;)V");
    Ref<n> _self(this);
+   PortConfig::beginFrame();
    (var1)->setClip(0, 0, n::p_i, n::r_i);
    if ((s::i_z)) {
       (var1)->setColor(16777215);
@@ -4964,12 +4965,15 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   }
                }
                (var1)->translate(jneg32(e::a_i), jneg32(e::b_i));
+               PortConfig::world();
                var14 = var1;
                {
                   jint var41 = jsub32(n::aZ, 1);
                   for (; (var41 >= 0); (var41--)) {
                      if ((([&]{ auto _t20 = ((n::h_ALa)[var41])->m_e_V(); auto _t21 = ((n::h_ALa)[var41])->m_f_V(); auto _t22 = n::v_i; auto _t23 = n::w_i; auto _t24 = n::x_i; auto _t25 = n::y_i; return b::m_a_IIIIII(_t20, _t21, _t22, _t23, _t24, _t25); }()))) {
+                        PortConfig::actor((n::h_ALa)[var41]);
                         ((n::h_ALa)[var41])->m_a_Graphics(var14);
+                        PortConfig::world();
                      }
                   }
                }
@@ -4978,7 +4982,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   jint var42 = jsub32(n::ba, 1);
                   for (; (var42 >= 0); (var42--)) {
                      if ((([&]{ auto _t26 = ((n::i_ALa)[var42])->m_e_V(); auto _t27 = ((n::i_ALa)[var42])->m_f_V(); auto _t28 = n::v_i; auto _t29 = n::w_i; auto _t30 = n::x_i; auto _t31 = n::y_i; return b::m_a_IIIIII(_t26, _t27, _t28, _t29, _t30, _t31); }()))) {
+                        PortConfig::actor((n::i_ALa)[var42]);
                         ((n::i_ALa)[var42])->m_a_Graphics(var15);
+                        PortConfig::world();
                      }
                   }
                }
@@ -4987,7 +4993,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   jint var43 = jsub32(n::aP, 1);
                   for (; (var43 >= 0); (var43--)) {
                      if ((([&]{ auto _t32 = ((n::c_ALa)[var43])->m_e_V(); auto _t33 = ((n::c_ALa)[var43])->m_f_V(); auto _t34 = n::v_i; auto _t35 = n::w_i; auto _t36 = n::x_i; auto _t37 = n::y_i; return b::m_a_IIIIII(_t32, _t33, _t34, _t35, _t36, _t37); }()))) {
+                        PortConfig::actor((n::c_ALa)[var43]);
                         ((n::c_ALa)[var43])->m_a_Graphics(var16);
+                        PortConfig::world();
                      }
                   }
                }
@@ -4996,7 +5004,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   jint var44 = jsub32(n::aO, 1);
                   for (; (var44 >= 0); (var44--)) {
                      if ((([&]{ auto _t38 = ((n::b_ALa)[var44])->m_e_V(); auto _t39 = ((n::b_ALa)[var44])->m_f_V(); auto _t40 = n::v_i; auto _t41 = n::w_i; auto _t42 = n::x_i; auto _t43 = n::y_i; return b::m_a_IIIIII(_t38, _t39, _t40, _t41, _t42, _t43); }()))) {
+                        PortConfig::actor((n::b_ALa)[var44]);
                         ((n::b_ALa)[var44])->m_a_Graphics(var17);
+                        PortConfig::world();
                      }
                   }
                }
@@ -5005,7 +5015,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   jint var45 = jsub32(n::h_s, 1);
                   for (; (var45 >= 0); (var45--)) {
                      if ((([&]{ auto _t44 = ((n::f_ALa)[var45])->m_e_V(); auto _t45 = ((n::f_ALa)[var45])->m_f_V(); auto _t46 = n::v_i; auto _t47 = n::w_i; auto _t48 = n::x_i; auto _t49 = n::y_i; return b::m_a_IIIIII(_t44, _t45, _t46, _t47, _t48, _t49); }()))) {
+                        PortConfig::actor((n::f_ALa)[var45]);
                         ((n::f_ALa)[var45])->m_a_Graphics(var18);
+                        PortConfig::world();
                      }
                   }
                }
@@ -5014,7 +5026,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   jint var46 = jsub32(n::aT, 1);
                   for (; (var46 >= 0); (var46--)) {
                      if ((([&]{ auto _t50 = ((n::e_ALa)[var46])->m_e_V(); auto _t51 = ((n::e_ALa)[var46])->m_f_V(); auto _t52 = n::v_i; auto _t53 = n::w_i; auto _t54 = n::x_i; auto _t55 = n::y_i; return b::m_a_IIIIII(_t50, _t51, _t52, _t53, _t54, _t55); }()))) {
+                        PortConfig::actor((n::e_ALa)[var46]);
                         ((n::e_ALa)[var46])->m_a_Graphics(var19);
+                        PortConfig::world();
                      }
                   }
                }
@@ -5024,7 +5038,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   for (; (var47 >= 0); (var47--)) {
                      Ref<a> var63{};
                      if ((([&]{ auto _t56 = (((var63 = (n::g_ALa)[var47])))->m_e_V(); auto _t57 = (var63)->m_f_V(); auto _t58 = n::v_i; auto _t59 = n::w_i; auto _t60 = n::x_i; auto _t61 = n::y_i; return b::m_a_IIIIII(_t56, _t57, _t58, _t59, _t60, _t61); }()))) {
+                        PortConfig::actor(var63);
                         (var63)->m_a_Graphics(var20);
+                        PortConfig::world();
                      }
                   }
                }
@@ -5036,7 +5052,9 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                      Ref<a> var75 = (n::d_ALa)[var64];
                      jboolean var84 = false;
                      if ((([&]{ auto _t62 = (var75)->m_e_V(); auto _t63 = (var75)->m_f_V(); auto _t64 = n::v_i; auto _t65 = n::w_i; auto _t66 = n::x_i; auto _t67 = n::y_i; return b::m_a_IIIIII(_t62, _t63, _t64, _t65, _t66, _t67); }()))) {
+                        PortConfig::actor(var75);
                         (var75)->m_a_Graphics(var48);
+                        PortConfig::world();
                         if (((((n::d_ALa)[var64])->a_b == 2))) {
                            ([&]{ auto _t68 = f::g_Lm; auto _t69 = var48; auto _t70 = var21; auto _t71 = (var75)->m_d_V(); auto _t72 = (var75)->m_e_V(); auto _t73 = (var75)->m_f_V(); auto _t74 = (var75)->m_g_V(); auto _t75 = -533240879; return _t68->m_a_GraphicssIIIII(_t69, _t70, _t71, _t72, _t73, _t74, _t75); }());
                         }
@@ -5050,11 +5068,14 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   for (; (var76 < n::ab_i); (var76++)) {
                      Ref<a> var65{};
                      if ((((!(((var65 = (n::a_ALa)[var76])))->equals(n::b_La)) && (var65)->e_z))) {
+                        PortConfig::actor(var65);
                         (var22)->n::m_a_Graphicsa(var49, var65);
+                        PortConfig::world();
                      }
                   }
                }
                (var1)->translate(e::a_i, jsub32(e::b_i, 22));
+               PortConfig::screen();
                var50 = var1;
                (var50)->setColor(0);
                if ((((n::L_i >= 1) && (n::L_i <= 3)))) {
@@ -5074,12 +5095,17 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   (var1)->fillRect(-10, 0, jadd32(n::p_i, 20), n::r_i);
                }
                (var1)->translate(jneg32(e::a_i), jsub32(22, e::b_i));
+               PortConfig::world();
                if ((((n::L_z && (n::b_La != nullptr)) && ((n::b_La)->a_b != 0)))) {
+                  PortConfig::actor(n::b_La);
                   this->n::m_a_Graphicsa(var1, n::b_La);
+                  PortConfig::world();
                }
                this->n::m_c_Graphics(var1);
                if ((((n::b_La != nullptr) && ((n::b_La)->a_b == 0)))) {
+                  PortConfig::actor(n::b_La);
                   this->n::m_a_Graphicsa(var1, n::b_La);
+                  PortConfig::world();
                }
                var24 = var1;
                {
@@ -5113,6 +5139,7 @@ void n::m_a_Graphics(Ref<Graphics> var1) {
                   }
                }
                (var1)->translate(e::a_i, e::b_i);
+               PortConfig::screen();
                (var1)->translate(0, -22);
                (var1)->translate(((n::bF > 0) ? jneg32(n::bH) : 0), ((n::bF > 0) ? jneg32(n::bG) : 0));
                if (((((!n::L_z) && ((((n::J_z || n::K_z) || n::I_z) || n::H_z))) && b::a_z(e::a_i, e::b_i, n::p_i, n::r_i, (n::a_La)->b_i, (n::a_La)->c_i, (n::a_La)->d_i, (n::a_La)->f_i)))) {

@@ -17,6 +17,46 @@ jint PortConfig::width() {
    return PortConfig::screenWidth;
 }
 
+void PortConfig::beginFrame() {
+   J2ME_CALL("PortConfig.beginFrame()V");
+   (PortConfig::tiles = 0);
+   if ((PortConfig::smooth)) {
+      PortNative::layerScreen();
+   }
+}
+
+void PortConfig::m_tiles_ImageIIIIZ(Ref<Image> buffer, jint w, jint h_, jint x, jint y, jboolean ring) {
+   J2ME_CALL("PortConfig.tiles(Ljavax/microedition/lcdui/Image;IIIIZ)V");
+   jint id = (PortConfig::tiles++);
+   if ((PortConfig::smooth)) {
+      if ((ring)) {
+         PortNative::tileBuffer(buffer, w, h_);
+      }
+      PortNative::layerTiles(id, jneg32(x), jneg32(y));
+   }
+}
+
+void PortConfig::world() {
+   J2ME_CALL("PortConfig.world()V");
+   if ((PortConfig::smooth)) {
+      PortNative::layerWorld(jneg32(e::a_i), jneg32(e::b_i));
+   }
+}
+
+void PortConfig::actor(Ref<o> actor) {
+   J2ME_CALL("PortConfig.actor(Lo;)V");
+   if ((PortConfig::smooth)) {
+      ([&]{ auto _t4 = actor; auto _t5 = ([&]{ auto _t0 = (actor)->m_e_V(); auto _t1 = e::a_i; return jsub32(_t0, _t1); }()); auto _t6 = ([&]{ auto _t2 = (actor)->m_f_V(); auto _t3 = e::b_i; return jsub32(_t2, _t3); }()); return PortNative::layerActor(_t4, _t5, _t6); }());
+   }
+}
+
+void PortConfig::screen() {
+   J2ME_CALL("PortConfig.screen()V");
+   if ((PortConfig::smooth)) {
+      PortNative::layerScreen();
+   }
+}
+
 void PortConfig::widthChanged() {
    J2ME_CALL("PortConfig.widthChanged()V");
    n::m_f_II(PortConfig::screenWidth, 480);
@@ -26,6 +66,8 @@ void PortConfig::portDumpStatics(StateSink& sink) {
    sink.put("BASE", PortConfig::BASE);
    sink.put("HEIGHT", PortConfig::HEIGHT);
    sink.put("screenWidth", PortConfig::screenWidth);
+   sink.put("smooth", PortConfig::smooth);
+   sink.put("tiles", PortConfig::tiles);
 }
 
 void PortConfig::portDumpFields(StateSink& sink) {

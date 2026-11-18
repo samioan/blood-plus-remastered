@@ -21,6 +21,57 @@ final class PortConfig {
       return screenWidth;
    }
 
+   // ---- smooth motion: labels for the host's in-between frames (they never change game state)
+   //
+   // Gameplay (n.a, state 6) draws the scrolling layers (v, ring buffers), then the world translated
+   // by the camera (e.a_i, e.b_i) with its actors, then the HUD. Each layer is labelled with where it
+   // is on screen; between two ticks the host moves its draws part of the way. Off when smooth motion
+   // is off (the host's interpolation setting), so the buffers are not snapshotted for nothing.
+
+   static boolean smooth;
+   private static int tiles;
+
+   /** The top of the game's paint: scrolling layers are numbered from here. */
+   static void beginFrame() {
+      tiles = 0;
+      if (smooth) {
+         PortNative.layerScreen();
+      }
+   }
+
+   /** A scrolling layer (v): a ring buffer scrolled to (x, y), or drawn tile by tile when not a ring. */
+   static void tiles(javax.microedition.lcdui.Image buffer, int w, int h, int x, int y, boolean ring) {
+      int id = tiles++;
+      if (smooth) {
+         if (ring) {
+            PortNative.tileBuffer(buffer, w, h);
+         }
+
+         PortNative.layerTiles(id, -x, -y);
+      }
+   }
+
+   /** Following draws move with the camera. */
+   static void world() {
+      if (smooth) {
+         PortNative.layerWorld(-e.a_i, -e.b_i);
+      }
+   }
+
+   /** Following draws are one actor (until world() or screen()). */
+   static void actor(o actor) {
+      if (smooth) {
+         PortNative.layerActor(actor, actor.e() - e.a_i, actor.f() - e.b_i);
+      }
+   }
+
+   /** Following draws are fixed to the screen. */
+   static void screen() {
+      if (smooth) {
+         PortNative.layerScreen();
+      }
+   }
+
    /** A width chosen while the game runs (the window resized in auto mode): lay out for it now. */
    static void widthChanged() {
       n.f(screenWidth, HEIGHT);

@@ -34,8 +34,15 @@ struct PortConfig : Object {
    static inline jint BASE{};
    static inline jint HEIGHT{};
    static inline jint screenWidth{};
+   static inline jboolean smooth{};
+   static inline jint tiles{};
    PortConfig();
    static jint width();
+   static void beginFrame();
+   static void m_tiles_ImageIIIIZ(Ref<Image> buffer, jint w, jint h_, jint x, jint y, jboolean ring);
+   static void world();
+   static void actor(Ref<o> actor);
+   static void screen();
    static void widthChanged();
    static void clinit();
    static void portDumpStatics(StateSink& sink);

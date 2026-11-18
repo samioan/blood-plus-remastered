@@ -32,6 +32,7 @@ void v::a_v(jint var1, jint var2) {
 void v::m_a_Graphics(Ref<Graphics> var1) {
    J2ME_CALL("v.a(Ljavax/microedition/lcdui/Graphics;)V");
    Ref<v> _self(this);
+   PortConfig::m_tiles_ImageIIIIZ((this)->a_LImage, (this)->a_i, (this)->b_i, (this)->c_i, (this)->d_i, (this)->a_z);
    if (((this)->a_z)) {
       Ref<Graphics> var11 = var1;
       Ref<v> var9 = this;
