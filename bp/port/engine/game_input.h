@@ -16,7 +16,7 @@ constexpr int kFirstButtonAction = ActFire; // gamepad-bindable actions start he
 const char* const kActionNames[ActCount] = {"jump", "block", "left", "right", "attack", "bloodlust", "star", "pound", "confirm",
                                             "pause", "back", "left_softkey"};
 const char* const kActionLabels[ActCount] = {"JUMP / UP", "BLOCK / DOWN", "LEFT", "RIGHT", "ATTACK", "BLOODLUST", "KEY *", "KEY #",
-                                             "CONFIRM", "PAUSE", "BACK", "LEFT SOFTKEY"};
+                                             "CONFIRM / JUMP", "PAUSE", "BACK", "LEFT SOFTKEY"};
 
 inline void gameDefaultBindings(std::vector<int> (&keys)[ActCount], unsigned (&pad)[ActCount]) {
     keys[ActUp] = {VK_UP, 'W'};
@@ -41,9 +41,10 @@ inline void gameDefaultBindings(std::vector<int> (&keys)[ActCount], unsigned (&p
 
 // Desktop action -> phone key, depending on what the game is showing (ctx = gameapi::inputContext():
 // 0 menus, 1 gameplay; engine_glue.cpp decides). The same keys work in both; the softkeys are the
-// menus' OK/back and, in gameplay, Bloodlust (left) and pause (right).
+// menus' OK/back and, in gameplay, Bloodlust (left) and pause (right). Confirm (Enter, pad A, the
+// bottom face button) is OK in menus and jumps in gameplay, so the pad plays like a console game:
+// A jumps, X attacks.
 inline int gameKeyFor(Action a, int ctx) {
-    (void)ctx;
     switch (a) {
         case ActUp: return gameapi::KeyUp;
         case ActDown: return gameapi::KeyDown;
@@ -53,7 +54,7 @@ inline int gameKeyFor(Action a, int ctx) {
         case ActAlt: return gameapi::KeySoftLeft;
         case ActStar: return gameapi::KeyStar;
         case ActPound: return gameapi::KeyPound;
-        case ActConfirm: return gameapi::KeyFire;
+        case ActConfirm: return ctx == 1 ? gameapi::KeyUp : gameapi::KeyFire;
         case ActPause: return gameapi::KeySoftRight;
         case ActBack: return gameapi::KeySoftRight;
         case ActSoftLeft: return gameapi::KeySoftLeft;
@@ -63,6 +64,6 @@ inline int gameKeyFor(Action a, int ctx) {
 
 constexpr const char* kControlsHelp =
     "Run: Left/Right or A/D   Jump: Up / W (twice: double jump)   Block, open: Down / S\n"
-    "Attack: Space / J / Ctrl   Bloodlust: Q   Pause: Esc / P   Menus: Enter OK, Backspace back\n"
+    "Attack: Space / J / Ctrl   Bloodlust: Q   Pause: Esc / P   Menus: Enter OK (in play: jump), Backspace back\n"
     "Softkeys: Tab left, Esc right   Phone keypad: 0-9\n"
-    "Gamepad: X / RT attack, Y / LT Bloodlust, A OK, B back, Start pause, Back left softkey\n";
+    "Gamepad: A jump (menus: OK), X / RT attack, Y / LT Bloodlust, B back, Start pause, Back left softkey\n";

@@ -1,4 +1,4 @@
-# Port status: Blood+
+# Port status: Blood+ (Remastered v1.0.0)
 
 The one file that says where this port stands. Update it at the end of every session: the phase,
 the last `j2pk verify` result, what is open. An agent starting work reads this first.
@@ -24,7 +24,9 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        PortMenu with the game's fonts and softkey bar); controls. Oracle identical at 800 with
        everything off; replay at 800 and 854. Checked by eye at 854/1120 and in-between frames while
        running. The settings rows are filled by the real host only (the checker has none).
-6. [ ] Release: launcher art, README, `build_dist.bat` passes, CI green.
+6. [~] Release v1.0.0: launcher art (banner and icon from the Blood+ Remastered poster), README and
+       release notes name v1.0.0; gamepad A (bottom face button) jumps in gameplay (Confirm sends Up
+       in state 6, OK in menus), X/RT attack. Left: `build_dist.bat v1.0.0`, tag `v1.0.0`, CI green.
 
 ## TODO left by `j2pk new`
 
@@ -35,10 +37,19 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
 - `game_input.h`: the game's controls.
 - `engine_glue.cpp`: font sizes, which Runnables exist (config.run), inGameplay().
 - `tools/scenarios.py`: a boot sequence that reaches gameplay.
-- `launcher/assets/`: real banner and icon (the generated ones are placeholders).
 
 ## Last verify
 
 <!-- j2pk:verify -->
-(none yet)
+| Gate | Result | When | Last line |
+|---|---|---|---|
+| reference | ok | 2026-11-22 23:09 | compile check: OK (0 errors) |
+| narrowing | ok | 2026-11-22 23:09 | bp: 0 finding(s), 0 accepted, 0 new |
+| translate | ok | 2026-11-22 23:09 | wrote 0 of 27 files -> bp\port\gen |
+| hash | ok | 2026-11-22 23:09 | identical: 73 files |
+| debug | ok | 2026-11-22 23:10 | 100% tests passed out of 3 / Total Test time (real) =   1.14 sec |
+| release | ok | 2026-11-22 23:10 | 100% tests passed out of 3 / Total Test time (real) =   0.43 sec |
+| oracle | ok | 2026-11-22 23:10 | engine equivalence: 19109 ticks, 6 scenario(s), all state fingerprints identical |
+| replay | ok | 2026-11-22 23:11 | replay: 552 world ticks reproduced exactly at alpha 1, 0 mismatches, 1656 in-between frames |
+| dist | ok | 2026-11-22 23:11 | Built 0.0.0-local into C:\Users\Admin\Desktop\Projects\blood-plus-remastered\bp\port\dist\ -- zip th |
 <!-- /j2pk:verify -->

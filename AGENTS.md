@@ -1,4 +1,4 @@
-# Blood+: native Windows port
+# Blood+ Remastered v1.0.0: native Windows port
 
 The J2ME game's own code, decompiled, renamed and translated to C++ on the shared kit
 (`kit/`, the j2me-port-kit submodule). The kit's playbook is `kit/docs/PLAYBOOK.md`; read it before

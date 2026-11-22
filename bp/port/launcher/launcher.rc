@@ -1,7 +1,7 @@
 #include "launcher/resource.h"
 
-// The banner artwork, decoded at startup through WIC (kit/launcher/banner.h). j2pk new drew a
-// placeholder; replace assets/banner.jpg (1200x896) with real art that contains nothing of the game's.
+// The banner artwork (1200x896), decoded at startup through WIC (kit/launcher/banner.h): the
+// Blood+ Remastered poster. The icon is a square crop of the same poster.
 IDR_BANNER RCDATA "assets/banner.jpg"
 
 // The taskbar/Explorer icon.

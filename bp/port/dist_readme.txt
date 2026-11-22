@@ -1,4 +1,4 @@
-Blood+ - desktop port (unofficial)
+Blood+ Remastered v1.0.0 - desktop port (unofficial)
 ================================================================
 
 This package contains no game data. You need your own copy of the J2ME game
@@ -25,7 +25,8 @@ Update button appears beside the version number. Your JAR (game\), the
 launcher's choices (launcher.cfg), settings and saves are never touched.
 
 bin\bloodplus.exe is the game itself and can be started directly too (--jar FILE,
-or a .jar next to it). Press F1 in the game for the controls.
+or a .jar next to it). Press F1 in the game for the controls. On a gamepad, A (the
+bottom face button) jumps and X attacks; in menus A is OK.
 
 Files
 -----

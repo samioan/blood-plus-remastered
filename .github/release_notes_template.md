@@ -4,7 +4,10 @@ The body of every GitHub release, with {{TAG}} substituted by .github/workflows/
 ## Blood+ Remastered {{TAG}}
 
 A Windows port of the J2ME game *Blood+* (Blood+ 1.0.0, 800x480), the original game's own code translated
-to native C++, with widescreen, smooth frame rates, keyboard and gamepad.
+to native C++, with widescreen, smooth frame rates, keyboard and gamepad. v1.0.0 is the first release.
+
+On a gamepad, **A** (the bottom face button) jumps and X attacks; in menus A is OK. Press F1 in the
+game for every control.
 
 ### Getting it running
 
