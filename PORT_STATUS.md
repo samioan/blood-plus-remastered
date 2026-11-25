@@ -24,9 +24,13 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        PortMenu with the game's fonts and softkey bar); controls. Oracle identical at 800 with
        everything off; replay at 800 and 854. Checked by eye at 854/1120 and in-between frames while
        running. The settings rows are filled by the real host only (the checker has none).
-6. [~] Release v1.0.0: launcher art (banner and icon from the Blood+ Remastered poster), README and
-       release notes name v1.0.0; gamepad A (bottom face button) jumps in gameplay (Confirm sends Up
-       in state 6, OK in menus), X/RT attack. Left: `build_dist.bat v1.0.0`, tag `v1.0.0`, CI green.
+6. [x] Release v1.0.0 (2026-11-22): launcher art (banner and icon from the Blood+ Remastered poster),
+       README and release notes name v1.0.0; gamepad A (bottom face button) jumps in gameplay (Confirm
+       sends Up in state 6, OK in menus), X/RT attack. Published on GitHub from a local
+       `build_dist.bat 1.0.0` of the `v1.0.0` tag. The kit stays private (not on GitHub), so the CI
+       and Release workflows are disabled; releases are built and uploaded locally: tag vX.Y.Z,
+       `build_dist.bat X.Y.Z`, zip `bp\port\dist` as `BloodPlusRemastered-vX.Y.Z-win64.zip`,
+       `gh release create`. The repo is private for now, so launchers cannot see releases yet.
 
 ## TODO left by `j2pk new`
 
