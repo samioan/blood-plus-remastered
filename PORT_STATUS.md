@@ -26,11 +26,11 @@ the last `j2pk verify` result, what is open. An agent starting work reads this f
        running. The settings rows are filled by the real host only (the checker has none).
 6. [x] Release v1.0.0 (2026-11-22): launcher art (banner and icon from the Blood+ Remastered poster),
        README and release notes name v1.0.0; gamepad A (bottom face button) jumps in gameplay (Confirm
-       sends Up in state 6, OK in menus), X/RT attack. Published on GitHub from a local
-       `build_dist.bat 1.0.0` of the `v1.0.0` tag. The kit stays private (not on GitHub), so the CI
-       and Release workflows are disabled; releases are built and uploaded locally: tag vX.Y.Z,
-       `build_dist.bat X.Y.Z`, zip `bp\port\dist` as `BloodPlusRemastered-vX.Y.Z-win64.zip`,
-       `gh release create`. The repo is private for now, so launchers cannot see releases yet.
+       sends Up in state 6, OK in menus), X/RT attack. Releases come from the Release
+       workflow: push a tag vX.Y.Z (the kit is public since 2026-12, so CI can check it out). The first,
+       locally built v1.0.0 zip was broken (`bloodplus.exe` and `BloodPlus.exe` overwrote each other in
+       the build folder; the game now links into `bin/`) and is replaced by a CI build of the same
+       version. The repo is private for now, so launchers cannot see releases yet.
 
 ## TODO left by `j2pk new`
 
